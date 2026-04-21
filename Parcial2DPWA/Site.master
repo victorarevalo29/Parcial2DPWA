@@ -1,0 +1,76 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Mi aplicación ASP.NET</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="bootstrap" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <div class="dashboard-shell">
+            <input type="checkbox" id="sidebarToggle" class="sidebar-toggle-input" />
+            <aside class="sidebar">
+                <div class="sidebar-title">Dashboard BI</div>
+                <nav>
+                    <ul class="sidebar-nav">
+                        <li><a runat="server" href="~/Default.aspx"><span class="nav-text">Dashboard Principal</span></a></li>
+                        <li><a runat="server" href="~/VentasDetalle.aspx"><span class="nav-text">Detalle de Ventas</span></a></li>
+                        <li><a runat="server" href="~/ProyectosDetalle.aspx"><span class="nav-text">Detalle de Proyectos</span></a></li>
+                        <li><a runat="server" href="~/Configuracion.aspx"><span class="nav-text">Configuración</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <div class="main-wrapper">
+                <header class="topbar">
+                    <div>
+                        <label for="sidebarToggle" class="sidebar-toggle-button">☰</label>
+                        <span class="topbar-title">Panel de Control Interno</span>
+                    </div>
+                    <div class="topbar-user">
+                        <asp:Label ID="lblActiveUser" runat="server" />
+                        <asp:Label ID="lblActiveRole" runat="server" CssClass="role-badge" />
+                    </div>
+                </header>
+
+                <div class="body-content container-fluid">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                    <footer class="dashboard-footer">
+                        <p>&copy; <%: DateTime.Now.Year %> - Dashboard Empresarial</p>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

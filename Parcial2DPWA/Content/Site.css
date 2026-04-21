@@ -1,0 +1,185 @@
+﻿body {
+    margin: 0;
+    background: #f4f6fb;
+    color: #243042;
+}
+
+.dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar-toggle-input {
+    display: none;
+}
+
+.sidebar {
+    width: 240px;
+    background: #1f2a3a;
+    color: #fff;
+    transition: width 0.2s ease;
+}
+
+.sidebar-title {
+    padding: 22px 18px;
+    font-size: 20px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-nav {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+}
+
+.sidebar-nav li a {
+    display: block;
+    padding: 12px 18px;
+    color: #dfe7f3;
+    text-decoration: none;
+}
+
+.sidebar-nav li a:hover {
+    background: #2a3950;
+    color: #fff;
+}
+
+.main-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 14px 20px;
+    border-bottom: 1px solid #dde3ec;
+}
+
+.sidebar-toggle-button {
+    display: inline-block;
+    font-size: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.topbar-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.role-badge {
+    background: #e7eef9;
+    color: #1f4e95;
+    padding: 4px 10px;
+    border-radius: 18px;
+    font-weight: 600;
+}
+
+.body-content {
+    padding: 22px;
+}
+
+.dashboard-header {
+    margin-bottom: 20px;
+}
+
+.dashboard-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-toolbar .form-control,
+.form-inline .form-control {
+    width: 260px;
+}
+
+.widget-card {
+    background: #fff;
+    border: 1px solid #dde3ec;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.widget-card h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.summary-card {
+    background: #fff;
+    border: 1px solid #dde3ec;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.summary-card h4 {
+    margin-top: 0;
+    color: #4b5d79;
+}
+
+.summary-card span,
+.summary-card label {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.indicator-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.indicator-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #f8fafe;
+    border: 1px solid #e2e8f4;
+    border-radius: 6px;
+}
+
+.config-card .checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.config-status {
+    margin-left: 14px;
+    color: #2d7a2d;
+    font-weight: 600;
+}
+
+.admin-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.dashboard-footer {
+    margin-top: 12px;
+    color: #6d7789;
+}
+
+#sidebarToggle:checked ~ .sidebar {
+    width: 72px;
+}
+
+#sidebarToggle:checked ~ .sidebar .sidebar-title,
+#sidebarToggle:checked ~ .sidebar .nav-text {
+    display: none;
+}
